@@ -1,0 +1,280 @@
+/* 
+  Ultralink Telecom - Central do Cliente Styles
+  Theme: Dark/Light Mode System
+*/
+
+:root {
+  /* Brand Colors (Constant) */
+  --brand-green: #B8E617; 
+  --brand-green-hover: #9bcc13;
+  --brand-cyan: #009CBC; 
+  --brand-cyan-hover: #007c96;
+
+  /* Fonts & Shadows */
+  --font-family: 'Inter', sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  
+  /* Defaults (Dark Mode) */
+  --bg-main: #070B14;
+  --bg-surface: rgba(20, 28, 45, 0.45);
+  --bg-header: #050810;
+  --border-color: rgba(255, 255, 255, 0.08);
+  
+  --text-primary: #F0F4F8;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
+  
+  --bg-success: rgba(37, 211, 102, 0.1);
+  --text-success: #25D366;
+  
+  --bg-danger: rgba(255, 74, 74, 0.1);
+  --text-danger: #FF4A4A;
+}
+
+/* Light Theme Overrides */
+[data-theme="light"] {
+  --bg-main: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-header: #FFFFFF;
+  --border-color: #E2E8F0;
+  
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.05);
+
+  --bg-success: #DCFCE7;
+  --text-success: #166534;
+
+  --bg-danger: #FEE2E2;
+  --text-danger: #991B1B;
+}
+
+/* ================= Reset ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.text-brand { color: var(--brand-cyan); }
+
+/* ================= Layout ================= */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ================= Header ================= */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-green { color: var(--brand-green); }
+.logo-icon { color: var(--brand-cyan); font-size: 1.8rem; }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.btn-icon {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-icon:hover {
+  background: var(--bg-surface);
+  color: var(--brand-cyan);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  background: var(--brand-cyan);
+  color: #fff;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ================= Main Content ================= */
+.dashboard-content {
+  padding: 2rem 5%;
+  flex: 1;
+}
+
+.welcome-section {
+  margin-bottom: 2rem;
+}
+.welcome-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.welcome-section p {
+  color: var(--text-secondary);
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ================= Cards ================= */
+.dash-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.card-header i { font-size: 1.5rem; }
+
+/* Status Specific */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.status-indicator.suspended {
+  background: var(--bg-danger);
+  color: var(--text-danger);
+}
+.status-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Invoice Specific */
+.invoice-details {
+  margin-bottom: 1.5rem;
+}
+.amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+.due-date {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.due-date.warning { color: var(--text-danger); }
+
+.invoice-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Base Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.75rem 1rem; border-radius: var(--radius-md); font-family: var(--font-family);
+  font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; border: none;
+}
+.btn-sm { padding: 0.5rem 0.75rem; font-size: 0.85rem; }
+.btn-primary {
+  background: var(--brand-cyan); color: #fff;
+}
+.btn-primary:hover { background: var(--brand-cyan-hover); }
+.btn-outline {
+  background: transparent; border: 1px solid var(--border-color); color: var(--text-primary);
+}
+.btn-outline:hover { background: var(--bg-main); }
+
+/* Plan Specific */
+.plan-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;
+  margin-top: 1rem;
+}
+.plan-badge.active { background: var(--bg-success); color: var(--text-success); }
+.plan-info p { color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem; }
+
+/* Table */
+.table-responsive { overflow-x: auto; }
+.data-table {
+  width: 100%; border-collapse: collapse; text-align: left;
+}
+.data-table th, .data-table td {
+  padding: 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.9rem;
+}
+.data-table th { font-weight: 600; color: var(--text-secondary); }
+.badge { padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.75rem; }
+.badge-danger { background: var(--bg-danger); color: var(--text-danger); }
+.badge-success { background: var(--bg-success); color: var(--text-success); }
+
+.btn-text { background: none; border: none; color: var(--brand-cyan); cursor: pointer; font-weight: 600; font-family: var(--font-family); }
+.btn-text.text-muted { color: var(--text-muted); }

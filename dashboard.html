@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central do Cliente - Ultralink</title>
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Icons (Phosphor) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <!-- Sidebar / Header -->
+        <header class="topbar">
+            <div class="logo">
+                <span class="logo-green">Ultralink</span>
+                <i class="ph-fill ph-circles-three-plus logo-icon"></i>
+            </div>
+            
+            <div class="topbar-actions">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="btn-icon" aria-label="Mudar tema">
+                    <i class="ph-fill ph-sun" id="themeIcon"></i>
+                </button>
+                
+                <!-- Logout Button -->
+                <button type="button" class="btn-icon text-danger" id="logoutBtn" aria-label="Sair da Conta" style="color: var(--text-danger);">
+                    <i class="ph-bold ph-sign-out"></i>
+                </button>
+                
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="ph-fill ph-user"></i>
+                    </div>
+                    <span class="user-name">João Silva</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            
+            <div class="welcome-section">
+                <h1>Olá, João!</h1>
+                <p>Bem-vindo à sua Central do Cliente.</p>
+            </div>
+
+            <div class="grid-layout">
+                
+                <!-- Status Card -->
+                <div class="dash-card status-card">
+                    <div class="card-header">
+                        <h3>Status da Conexão</h3>
+                        <i class="ph ph-wifi-high text-brand"></i>
+                    </div>
+                    <div class="status-indicator suspended">
+                        <i class="ph-fill ph-warning-circle"></i>
+                        <span>Acesso Suspenso</span>
+                    </div>
+                    <p class="status-desc">Regularize suas faturas para restabelecer a conexão automaticamente.</p>
+                </div>
+
+                <!-- Invoice Card -->
+                <div class="dash-card invoice-card">
+                    <div class="card-header">
+                        <h3>Última Fatura</h3>
+                        <i class="ph ph-receipt text-brand"></i>
+                    </div>
+                    <div class="invoice-details">
+                        <div class="amount">R$ 99,90</div>
+                        <div class="due-date warning">Vencimento: 10/10/2026</div>
+                    </div>
+                    
+                    <div class="invoice-actions">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="ph ph-qr-code"></i> Pagar via PIX
+                        </button>
+                        <button class="btn btn-outline btn-sm">
+                            <i class="ph ph-download-simple"></i> Baixar PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plan Details Card -->
+                <div class="dash-card plan-card">
+                    <div class="card-header">
+                        <h3>Meu Plano</h3>
+                        <i class="ph ph-rocket-launch text-brand"></i>
+                    </div>
+                    <div class="plan-info">
+                        <h4>Fibra 600 Mega</h4>
+                        <p>Internet 100% Fibra Óptica + Wi-Fi 6</p>
+                        <div class="plan-badge active">Ativo</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Invoices List -->
+            <div class="dash-card full-width">
+                <div class="card-header">
+                    <h3>Histórico de Faturas</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Mês</th>
+                                <th>Vencimento</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Outubro 2026</td>
+                                <td>10/10/2026</td>
+                                <td>R$ 99,90</td>
+                                <td><span class="badge badge-danger">Em Atraso</span></td>
+                                <td><button class="btn-text">Ver Boleto</button></td>
+                            </tr>
+                            <tr>
+                                <td>Setembro 2026</td>
+                                <td>10/09/2026</td>
+                                <td>R$ 99,90</td>
+                                <td><span class="badge badge-success">Pago</span></td>
+                                <td><button class="btn-text text-muted">Recibo</button></td>
+                            </tr>
+                            <tr>
+                                <td>Agosto 2026</td>
+                                <td>10/08/2026</td>
+                                <td>R$ 99,90</td>
+                                <td><span class="badge badge-success">Pago</span></td>
+                                <td><button class="btn-text text-muted">Recibo</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <footer class="dash-footer" style="text-align: center; margin-top: 3rem; padding-bottom: 1rem; color: var(--text-secondary); font-size: 0.85rem; opacity: 0.7; font-weight: 500;">
+                2026 &copy; Santirine Tech
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="./js/dashboard.js"></script>
+</body>
+</html>

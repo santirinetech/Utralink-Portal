@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviso Importante - Ultralink Telecom</title>
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Icons (Phosphor Icons - lightweight modern SVG icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- Dynamic Background glow effect -->
+    <div class="bg-glow bg-glow-primary"></div>
+    <div class="bg-glow bg-glow-secondary"></div>
+
+    <main class="container">
+        
+        <!-- Brand/Logo Section -->
+        <header class="brand-header">
+            <h1 class="logo">
+                <span class="logo-green">Ultralink</span>
+                <i class="ph-fill ph-circles-three-plus logo-icon"></i>
+            </h1>
+            <p class="logo-subtext">TELECOM</p>
+        </header>
+
+        <!-- Suspension Notice Card -->
+        <section class="card alert-card">
+            <div class="alert-icon-container">
+                <i class="ph ph-warning-circle alert-icon"></i>
+            </div>
+            <h2 class="alert-title">Aviso Importante</h2>
+            <p class="alert-message">
+                Consta um bloqueio temporário no seu acesso à internet. 
+                Para regularizar a situação ou entender o motivo, acesse nossa central ou fale com o suporte.
+            </p>
+            
+            <div class="alert-actions">
+                <button type="button" id="openPaymentModal" class="btn btn-outline">
+                    <i class="ph ph-calendar-check"></i>
+                    Informar Pagamento
+                </button>
+            </div>
+        </section>
+
+        <!-- Login Card -->
+        <section class="card login-card">
+            <div class="login-header">
+                <h3>Central do Cliente</h3>
+                <p>Acesse com seu usuário e senha para imprimir 2ª via, ver contratos ou realizar pagamentos.</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-user"></i>
+                        <input type="text" id="username" name="username" placeholder="Digite seu CPF ou usuário" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-lock-key"></i>
+                        <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+                        <button type="button" class="toggle-password" id="togglePasswordBtn">
+                            <i class="ph ph-eye" id="togglePasswordIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Acessar Central
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="#" class="forgot-password">Esqueceu sua senha?</a>
+            </div>
+        </section>
+
+        <!-- Support Section -->
+        <footer class="support-section">
+            <p>Precisa de ajuda urgente?</p>
+            <div class="support-links">
+                <a href="https://wa.me/5527999323191" target="_blank" class="contact-link whatsapp">
+                    <i class="ph-fill ph-whatsapp-logo"></i>
+                    (27) 99932-3191
+                </a>
+                <a href="tel:02733434782" class="contact-link phone">
+                    <i class="ph-fill ph-phone"></i>
+                    (27) 3343-4782
+                </a>
+            </div>
+            
+            <div class="copyright">
+                2026 &copy; Santirine Tech
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Payment Notice Modal -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-content card">
+            <button class="modal-close" id="closePaymentModal"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <i class="ph-fill ph-check-circle modal-icon"></i>
+                <h3>Informar Pagamento</h3>
+            </div>
+            <p class="modal-text">Seu acesso está suspenso, mas você pode liberar um "Acesso de Confiança" de 48h enviando o comprovante via WhatsApp.</p>
+            
+            <a href="https://wa.me/5527999323191?text=Olá,%20minha%20internet%20está%20bloqueada%20e%20gostaria%20de%20enviar%20o%20comprovante%20para%20liberação." target="_blank" class="btn btn-primary btn-modal">
+                <i class="ph-fill ph-whatsapp-logo"></i>
+                Enviar Comprovante
+            </a>
+            <button type="button" class="btn btn-outline" id="trustAccessBtn">
+                <i class="ph ph-unlock"></i>
+                Solicitar Desbloqueio (Confiança)
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="./js/script.js"></script>
+</body>
+</html>
